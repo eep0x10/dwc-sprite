@@ -1,0 +1,6 @@
+const fs=require('node:fs'), path=require('node:path')
+if(process.argv.length!==3)throw Error('node iniciar.cjs pasta-nova')
+const dir=path.resolve(process.argv[2])
+fs.mkdirSync(dir,{recursive:false})
+for(const file of ['grade.cjs','design.cjs'])fs.copyFileSync(path.join(__dirname,'../assets',file),path.join(dir,file),fs.constants.COPYFILE_EXCL)
+console.log('Desenhe em '+path.join(dir,'design.cjs'))

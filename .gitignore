@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+/estudo/
+/meu-pet/
+.env
+.DS_Store
