@@ -4,10 +4,10 @@
 
 **Uma skill para o Codex criar e revisar sprites no estilo de Digimon World Championship.**
 
-[![Codex](https://img.shields.io/badge/Codex-%24dwc--sprite-D05249?style=flat-square)](SKILL.md)
-[![Node.js](https://img.shields.io/badge/Node.js-24-385386?style=flat-square)](assets/grade.cjs)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-385386?style=flat-square)](scripts/validar.py)
-[![Pillow](https://img.shields.io/badge/Pillow-9.1%2B-385386?style=flat-square)](requirements.txt)
+<a href="SKILL.md"><img src="docs/codex.png" height="22" alt="Codex skill"></a>
+<a href="assets/grade.cjs"><img src="docs/node.png" height="22" alt="Node 24"></a>
+<a href="scripts/validar.py"><img src="docs/python.png" height="22" alt="Python 3.10+"></a>
+<a href="requirements.txt"><img src="docs/pillow.png" height="22" alt="Pillow 9.1+"></a>
 
 [Instalar](#instalar)　·　[Usar no Codex](#usar-no-codex)　·　[Gerar o Examon](#gerar-o-examon)　·　[Validar](#validar)
 
