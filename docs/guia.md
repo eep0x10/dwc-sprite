@@ -1,6 +1,6 @@
 # Guia técnico
 
-[Voltar ao projeto](../README.md) · [Exemplo completo](../examples/faisca.cjs)
+[Voltar ao projeto](../README.md) · [Exemplo completo](../examples/examon.cjs)
 
 ## Desenho e exportação
 
@@ -23,7 +23,7 @@ O atlas usa coordenadas locais com origem superior esquerda. Cada retângulo reg
 
 ## Testes e revisões
 
-Execute o [exemplo do README](../README.md#testar-com-o-faísca) após alterar os scripts. Com o Python do ambiente ativo, use estas variações conforme os insumos disponíveis.
+Execute o [exemplo do README](../README.md#gerar-o-examon) após alterar os scripts. Com o Python do ambiente ativo, use estas variações conforme os insumos disponíveis.
 
 ```sh
 python scripts/validar.py estudo
