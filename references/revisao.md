@@ -1,10 +1,36 @@
 # Do estudo ao pixel final
 
-## Examon v4.3
+## Examon v4.4
 
-[![Folha ampliada do Examon com quatro linhas de quatro poses](examon/previa.png)](examon/examon.png)
+[![Folha atual v4.4 ampliada, com quatro linhas de quatro poses](examon/previa.png)](examon/examon.png)
 
-Leia cada linha da esquerda para a direita. O [atlas](examon/atlas.json) usa a mesma ordem dos [PNGs individuais](examon/poses/).
+A referência atual é [a folha](examon/previa.png), com [GIF atualizado](examon/examon.gif), [atlas](examon/atlas.json) e [sprites transparentes](examon/examon.png). A v4.4 mantém o desenho da v4.3 e revisa a paleta e a tinta de borda por material. O teste com o atlas anterior confirmou a mesma máscara alfa nas 16 poses. A tira de repouso da v4.3 está disponível para comparação. Consulte o histórico abaixo para as correções anatômicas anteriores.
+
+[![Comparativo atual de borda sobre dois fundos de arena](examon/compare3.png)](examon/compare3.png)
+
+O [comparativo de contornos](examon/compare3.png) permite observar o contorno ao lado dos sprites de referência em dois fundos. Comece em 1× e use ampliação de vizinho mais próximo para localizar pixels. Não decida a tinta apenas pelo zoom. Confira também as referências de [equipes](examon/arena-teams.jpg) e [raid](examon/arena-raid.jpg), sem confundir imagem de contexto com teste de integração na versão publicada.
+
+### Cor por material e preservação da máscara
+
+O callback opcional `outline` recebe cor, peça, vizinhos ortogonais, posição e pose. Só a borda opaca exposta pode ser recolorida. Os vizinhos são lidos de uma cópia imutável para evitar resultados dependentes da ordem de varredura. No exemplo, os planos vermelhos usam sombras avermelhadas, a arma e o metal usam cinzas próprios e os detalhes internos mantêm sua função estrutural escura. Ao revisar a paleta interna, a cor `#201820` passou a `#382838`. O callback atua apenas na borda. Não uniformize todos os materiais e não automatize alterações de opacidade.
+
+Para toda a borda, o validador mede luminância média e mediana, fração de pixels abaixo de 40 e participação da cor dominante. No repouso atual, mediu média **78,4**, mediana **65**, 0% escuros e tinta dominante `#782030` em 40%. No [repouso v4.3 preservado](examon/repouso-v43.png), mediu média **39,5**, mediana **26**, 86% escuros e `#201820` em 86%. Essas estatísticas descrevem a amostra. Não substituem a comparação de rampas por material nem impõem uma luminosidade universal. A fórmula é uma aproximação de luminância em RGB, não uma avaliação perceptual completa.
+
+```sh
+python scripts/validar.py references/examon --contorno references/examon/repouso-v43.png
+# Use a pasta anterior completa para conferir apenas a cor
+python scripts/validar.py revisao --base pasta-anterior --apenas-cor
+```
+
+`--contorno` compara a primeira pose da tira fornecida. Não obriga escala ou máscara iguais. `--apenas-cor` exige igualdade exata da máscara alfa em todas as poses e requer `--base`. Não use apenas `repouso-v43.png` como pasta base: ele é uma tira histórica, não um atlas completo. A preservação do preto interno precisa também de revisão do callback e dos pixels, pois máscaras iguais não garantem cores internas iguais. Geometria e cor são verificações distintas.
+
+<a id="examon-v43-historico"></a>
+
+## Examon v4.3 histórico
+
+[![Repouso v4.3 preservado como referência histórica](examon/repouso-v43.png)](examon/repouso-v43.png)
+
+A tabela abaixo descreve a organização de poses da revisão anatômica v4.3, mantida na atual. Leia cada linha da esquerda para a direita. O [atlas](examon/atlas.json) usa a mesma ordem dos [PNGs individuais](examon/poses/).
 
 | Linha | Poses | O que observar no [GIF](examon/examon.gif) |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 // Node 24. Gera uma folha de estudo a partir de desenho nativo.
 const fs=require('node:fs'), z=require('node:zlib'), path=require('node:path');
 
-const {name,side:W,colors,poses:ids,draw}=require('./design.cjs')
+const {name,side:W,colors,poses:ids,draw,outline}=require('./design.cjs')
 const dir=__dirname, pal=['000000',...colors]
 const safe=s=>typeof s==='string' && /^[a-zA-Z][a-zA-Z0-9_-]*$/.test(s)
 if(!safe(name)||['dupla','previa','destaques','repouso'].includes(name.toLowerCase())||!Number.isInteger(W)||W<8||W>512||
@@ -50,6 +50,22 @@ function sprite(mode){
  }
 
  draw(mode,{dot,L,P,at,part,keep})
+ // Optional material ink. Only exposed opaque pixels can be recolored.
+ // Use an immutable source for every neighbor to avoid scan-order artifacts.
+ if(outline!==undefined){
+   const src=art.map(row=>row.slice())
+   for(let y=0;y<W;y++)for(let x=0;x<W;x++){
+     const color=src[y][x]
+     if(!color)continue
+     const up=src[y-1]?.[x]??0,left=src[y][x-1]??0
+     const down=src[y+1]?.[x]??0,right=src[y][x+1]??0
+     if(up&&left&&down&&right)continue
+     const ink=outline({color,part:owner[y*W+x],up,left,down,right,x,y,mode})
+     if(!Number.isInteger(ink)||ink<1||ink>=pal.length)
+       throw Error(mode+' tinta de borda inválida '+[ink,x,y])
+     art[y][x]=ink
+   }
+ }
  if(!checks.length)throw Error('Defina visibilidade com keep()')
  for(const [id,min,cols] of checks){
    const n=owner.reduce((n,v,i)=>n+Number(v===id&&(!cols||cols.includes(art[Math.floor(i/W)][i%W]))),0)

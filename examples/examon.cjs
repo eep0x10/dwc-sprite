@@ -1,12 +1,20 @@
-// Examon v4.3 · desenho nativo. A geometria usa a origem local e o ajuste
+// Examon v4.4 · desenho nativo. A geometria usa a origem local e o ajuste
 // de largura desta espécie. A grade da skill recebe os pixels por camada.
 const W=78
-const pal=['000000','201820','480818','801028','b82038','e84048','ff8880','383040','686078','a098a8','c8c8d0','f8f8f8','b86010','f0a818','ffe858','40e870']
+const pal=['000000','382838','782030','982838','c03040','e84848','ff8878','484858','707088','a098a8','c8c8d0','f8f8f8','b86010','f0a818','ffe858','40e870']
 
 const ids=['idle','idle2','stepA','stepB','roar','thrust','guard','hit','bite','play','happy','sleep','jump','glide','aim','cast']
 
 module.exports = {
  name:'examon',side:W,colors:pal.slice(1),poses:ids,
+ outline({color,part,up,left,down,right}){
+   if(color!==1)return color
+   const near=[up,left,down,right]
+   if(part==='lance'||part==='base'||near.some(v=>v>=7&&v<=11))
+     return !up&&near.some(v=>v>=9&&v<=11)?8:7
+   if(near.some(v=>v>=12&&v<=14))return !down&&up?12:2
+   return !up&&['tail','wing','leg'].includes(part)?3:2
+ },
  draw(mode,{part,keep,dot:pixel}){
  // Validate the actual drawing order, not just the size of the resulting PNG.
  const layers=Array(W*W).fill('')

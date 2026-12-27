@@ -6,7 +6,7 @@
 
 O inicializador copia [o modelo](../assets/design.cjs) e [o renderizador](../assets/grade.cjs) em uma pasta nova. Ele recusa uma pasta existente. Ao rodar novamente o renderizador, os arquivos gerados na pasta do estudo serão substituídos. Preserve uma cópia da versão aprovada antes de revisar.
 
-O módulo de desenho exporta `name`, `side`, `colors`, `poses` e `draw`. Use um nome simples começando por letra, lado inteiro entre 8 e 512, até 15 cores hexadecimais minúsculas sem # e 16 identificadores únicos. Reserve o índice 0 para transparência. Os dois primeiros quadros compõem a tira de repouso.
+O módulo de desenho exporta `name`, `side`, `colors`, `poses` e `draw`, com callback `outline` opcional desde a revisão v4.4. Use um nome simples começando por letra, lado inteiro entre 8 e 512, até 15 cores hexadecimais minúsculas sem # e 16 identificadores únicos. Reserve o índice 0 para transparência. Os dois primeiros quadros compõem a tira de repouso.
 
 | Função | Para que serve |
 | --- | --- |
@@ -21,6 +21,12 @@ Por exemplo, `keep('visor', 4, [5, 6])` exige quatro pixels claros no visor, mes
 
 O atlas usa coordenadas locais com origem superior esquerda. Cada retângulo registra x, y, largura e altura. A âncora é o centro da borda inferior. O modelo descreve um personagem voltado para a esquerda. Confira orientação e formato antes de exportar para outro motor.
 
+## Contorno opcional por material
+
+`outline({color,part,up,left,down,right,x,y,mode})` recebe índices da paleta, a peça proprietária e a posição local. Zero nos vizinhos representa transparência ou exterior da célula. O retorno deve ser índice inteiro opaco de 1 até o último da paleta. A passagem ocorre depois do desenho e antes de `keep()`, sobre os pixels opacos com algum vizinho ortogonal transparente. Uma cópia imutável preserva a leitura dos vizinhos. O callback não altera a máscara alfa.
+
+Escolha tinta por material e orientação de luz, como no [Examon atual](../examples/examon.cjs). Preserve preto interno, olhos e separações anatômicas. Não automatize opacidade nem transforme todos os contornos em uma só cor. Compare medianas e rampas por material com referências da mesma fase, primeiro em 1× nos fundos de arena. As estatísticas agregadas do validador são sinais para revisão, não um alvo universal.
+
 ## Testes e revisões
 
 Execute o [exemplo do README](../README.md#gerar-o-examon) após alterar os scripts. Com o Python do ambiente ativo, use estas variações conforme os insumos disponíveis.
@@ -30,10 +36,14 @@ python scripts/validar.py estudo
 python scripts/validar.py estudo --referencia tira.png
 python scripts/validar.py revisao --base estudo --mudar guard glide
 python scripts/validar.py estudo --zip estudo.zip
+python scripts/validar.py estudo --contorno modelo.png
+python scripts/validar.py revisao --base estudo --apenas-cor
 ```
 
 - A referência é uma tira horizontal de células quadradas. O teste exige o mesmo lado e caixas de opacidade idênticas nos dois primeiros quadros.
 - A comparação entre pastas verifica se o conjunto de poses alteradas corresponde exatamente aos IDs indicados.
+- `--contorno` compara as estatísticas da borda com a primeira pose de uma tira horizontal de células quadradas, sem exigir caixas iguais.
+- `--apenas-cor` exige `--base` e mantém a máscara alfa de todas as poses. Sem `--mudar`, pode alterar cores de qualquer pose. Com `--mudar`, restringe o conjunto exato de poses alteradas. Não verifica sozinho a preservação das cores internas.
 - O ZIP de estudo deve conter todos os arquivos da pasta diretamente na raiz. A opção compara nomes, integridade e conteúdo. Use esta opção com o pacote da arte, separado do download do repositório.
 - Para provar a reconstrução, copie só `design.cjs` e `grade.cjs` para uma pasta vazia e execute `node grade.cjs`. Compare a folha e o atlas com a versão anterior usando a mesma versão do Node.
 
@@ -45,8 +55,8 @@ Os scripts incluídos operam em arquivos locais. O arquivo de desenho é código
 
 Para contribuir, descreva a pose afetada, o resultado esperado e o comando de reprodução. Use um exemplo original pequeno, execute a validação e confira a prévia em tamanho real e ampliada. Exclua capturas pessoais, credenciais, ambientes virtuais e arquivos de jogos.
 
-## Conferir o Examon v4.3
+## Conferir o Examon v4.4
 
-Na raiz do repositório, com Pillow instalado, execute `python scripts/validar.py references/examon`. O resultado esperado é uma folha de 312 × 312 px com 16 poses e 15 cores visíveis. Confira a [comparação visual](../references/revisao.md#examon-v43) depois do teste.
+Na raiz do repositório, com Pillow instalado, execute `python scripts/validar.py references/examon`. O resultado esperado é uma folha de 312 × 312 px com 16 poses e 15 cores visíveis. Confira a [comparação visual](../references/revisao.md#examon-v44) depois do teste.
 
 O [GIF de revisão](../references/examon/examon.gif) tem 78 quadros em 520 × 440 px. Ele reutiliza as 16 poses com pausas e deslocamentos. O [atlas](../references/examon/atlas.json) descreve recortes e âncoras. Para integrar ao jogo, use os PNGs transparentes e controle os tempos e a trajetória no motor. A sombra e o fundo do GIF pertencem à prévia.

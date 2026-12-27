@@ -2,6 +2,8 @@
 from PIL import Image
 from pathlib import Path
 import argparse, json, re, zipfile
+from collections import Counter
+from statistics import mean, median
 
 def require(ok, msg):
  if not ok: raise SystemExit('ERRO: '+msg)
@@ -36,7 +38,10 @@ ap.add_argument('--referencia',type=Path,help='exigir caixas idênticas de repou
 ap.add_argument('--base',type=Path)
 ap.add_argument('--mudar',nargs='+',default=[])
 ap.add_argument('--zip',type=Path)
+ap.add_argument('--contorno',type=Path,help='comparar a borda do repouso com a primeira pose de uma tira horizontal')
+ap.add_argument('--apenas-cor',action='store_true',help='exigir a mesma máscara em cada pose de --base')
 args=ap.parse_args()
+require(not args.apenas_cor or args.base,'--apenas-cor exige --base')
 p=args.folder
 a=json.loads((p/'atlas.json').read_text(encoding='utf8'))
 file=a['file']
@@ -68,9 +73,38 @@ for i,f in enumerate(a['frames']):
  require(all(len(q)>1 for q in holes),k+' furo de um pixel '+str([q for q in holes if len(q)==1]))
  if args.base:
   prev=rgba(args.base/'poses'/(k+'.png'))
+  if args.apenas_cor:
+   require(prev.size==im.size and prev.getchannel('A').tobytes()==alpha.tobytes(),k+' mudou a silhueta')
   if prev.size!=im.size or prev.tobytes()!=im.tobytes():changed.add(k)
 require(len(set(im.tobytes() for im in poses))==16,'poses repetidas')
-require(changed==set(args.mudar),'diferenças inesperadas '+str(changed))
+if not args.apenas_cor or args.mudar:
+ require(changed==set(args.mudar),'diferenças inesperadas '+str(changed))
+
+def edge_stats(tile):
+ pixels=tile.load()
+ def solid(x,y):return 0<=x<tile.width and 0<=y<tile.height and pixels[x,y][3]>0
+ edge=[pixels[x,y][:3] for x in range(tile.width) for y in range(tile.height)
+       if solid(x,y) and any(not solid(x+dx,y+dy) for dx,dy in dirs[:4])]
+ require(edge,'borda vazia')
+ levels=[round(.21*r+.72*g+.07*b) for r,g,b in edge]
+ ink,n=Counter(edge).most_common(1)[0]
+ return mean(levels),median(levels),sum(v<40 for v in levels)/len(edge),n/len(edge),bytes(ink).hex()
+
+def describe(label,stats):
+ avg,med,dark,ratio,ink=stats
+ print(f'{label}: média {avg:.1f}, mediana {med:g}, escuros {dark:.0%}, tinta #{ink} {ratio:.0%}')
+
+edges=list(map(edge_stats,poses))
+describe('Borda em repouso',edges[0])
+suspect=[f['id'] for f,(_,_,dark,ratio,_) in zip(a['frames'],edges) if dark>=.65 and ratio>=.55]
+if suspect:print('REVISAR borda escura uniforme em',', '.join(suspect))
+if args.contorno:
+ ref=rgba(args.contorno)
+ require(ref.width>=ref.height and ref.width%ref.height==0,'use uma tira de quadros quadrados para --contorno')
+ model=edge_stats(ref.crop((0,0,ref.height,ref.height)))
+ describe('Referência em repouso',model)
+ if model[0]-edges[0][0]>20 and edges[0][2]-model[2]>.2:
+  print('REVISAR contraste em relação ao modelo do mesmo estágio')
 shapes={}
 for f,im in zip(a['frames'],poses):
  mask=im.getchannel('A').tobytes()
