@@ -17,6 +17,18 @@
 
 A skill `$dwc-sprite` orienta o Codex a desenhar personagens na escala final, com paleta limitada e uma camada para cada parte do corpo. O processo nasceu de estudos para o idigipet inspirados na estética de *Digimon World Championship*.
 
+## Examon em movimento
+
+[![Examon em repouso, caminhada, combate, alimentação, salto e voo](references/examon/examon.gif)](references/examon/examon.gif)
+
+**Estudo aprovado v4.3** · 16 poses · 15 cores · 78 × 78 px por pose. O GIF amplia os pixels em 5× e encadeia as ações em um ciclo de 22,56 segundos.
+
+[Ver as 16 poses ampliadas](references/examon/previa.png) · [PNG original](references/examon/examon.png) · [Atlas JSON](references/examon/atlas.json) · [Comparar as correções](references/revisao.md#examon-v43)
+
+Observe o peito quando a asa desce e o ombro quando o personagem levanta voo. Compare esses momentos com a folha estática para distinguir problemas no desenho de deslocamentos entre quadros.
+
+## Como funciona
+
 Uma asa pode cobrir o rosto mesmo quando o PNG está perfeito. Com `keep()`, você define quanto de uma peça precisa continuar visível depois de desenhar todas as camadas. Se a peça desaparecer, o gerador informa a pose e interrompe a exportação.
 
 <div align="center">

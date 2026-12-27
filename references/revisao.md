@@ -1,5 +1,22 @@
 # Do estudo ao pixel final
 
+## Examon v4.3
+
+[![Folha ampliada do Examon com quatro linhas de quatro poses](examon/previa.png)](examon/examon.png)
+
+Leia cada linha da esquerda para a direita. O [atlas](examon/atlas.json) usa a mesma ordem dos [PNGs individuais](examon/poses/).
+
+| Linha | Poses | O que observar no [GIF](examon/examon.gif) |
+| --- | --- | --- |
+| 1 | Repouso A e B, passos A e B | O peito respira e os pés mantêm a linha de apoio. |
+| 2 | Rugido, investida, defesa, impacto | A lança acompanha o braço e a garra fica legível na defesa. |
+| 3 | Mordida, brincadeira, alegria, sono | A cabeça muda de altura sem perder o contorno do focinho. |
+| 4 | Salto, voo, mira, disparo | A cauda se estende e a asa deixa o ombro visível. |
+
+![Defesa, disparo e voo na versão anterior e na aprovada](examon/comparacao.png)
+
+Acima, v4.2. Abaixo, v4.3. Compare o braço e a garra na defesa, o quadril no disparo e o ombro no voo. Ao corrigir uma articulação, confira também as poses vizinhas em movimento. Neste estudo, as outras 13 poses foram preservadas.
+
 ## O que mudou no Examon
 
 - O conceito grande serviu para decidir anatomia. Partir a ilustração em células uniformes cortava a asa. Ao receber uma prancha irregular, identifique os limites de cada figura antes de escolher o tamanho das células. Na versão nativa, redesenhe volumes na grade final.

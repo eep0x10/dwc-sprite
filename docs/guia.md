@@ -44,3 +44,9 @@ O [validador](../scripts/validar.py) verifica transparência binária, contorno 
 Os scripts incluídos operam em arquivos locais. O arquivo de desenho é código executável. Revise módulos de terceiros antes de rodá-los. Ao usar um assistente, compartilhe somente referências que possa enviar ao serviço.
 
 Para contribuir, descreva a pose afetada, o resultado esperado e o comando de reprodução. Use um exemplo original pequeno, execute a validação e confira a prévia em tamanho real e ampliada. Exclua capturas pessoais, credenciais, ambientes virtuais e arquivos de jogos.
+
+## Conferir o Examon v4.3
+
+Na raiz do repositório, com Pillow instalado, execute `python scripts/validar.py references/examon`. O resultado esperado é uma folha de 312 × 312 px com 16 poses e 15 cores visíveis. Confira a [comparação visual](../references/revisao.md#examon-v43) depois do teste.
+
+O [GIF de revisão](../references/examon/examon.gif) tem 78 quadros em 520 × 440 px. Ele reutiliza as 16 poses com pausas e deslocamentos. O [atlas](../references/examon/atlas.json) descreve recortes e âncoras. Para integrar ao jogo, use os PNGs transparentes e controle os tempos e a trajetória no motor. A sombra e o fundo do GIF pertencem à prévia.

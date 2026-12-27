@@ -8,6 +8,8 @@ description: Crie, refine e valide sprites e spritesheets nativos de Digimon no 
 Use as referências do usuário para a anatomia e sprites do mesmo estágio para tamanho e linguagem visual. Separe estudo, revisão e integração conforme o pedido. Para recriar o processo do Examon ou revisar artefatos, leia [o roteiro visual](references/revisao.md).
 
 1. Registre direção, proporções, cores, marcas e lados anatômicos. Escolha o modelo de escala. Meça as caixas pela opacidade de cada quadro local, excluindo espaço transparente. Confira o estilo em tamanho real. Prefira uma silhueta legível a uma miniatura de uma ilustração grande.
+   Para calibrar um personagem detalhado, consulte o [Examon v4.3 aprovado](references/revisao.md#examon-v43). Compare primeiro a [folha](references/examon/previa.png) e depois o [ciclo animado](references/examon/examon.gif). Use a legibilidade como referência. Escolha proporções, paleta e gestos próprios para cada espécie. Ao entregar uma animação, confira o retorno ao repouso, o apoio e os recortes durante o movimento.
+
 2. Para o formato de estudo do Examon, use Node 24 e Python 3.10+ com Pillow 9.1+. Resolva os caminhos abaixo a partir desta skill. Use uma pasta nova dentro de um diretório existente. Preserve a versão aprovada.
 
 ```sh
