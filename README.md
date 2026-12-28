@@ -13,6 +13,31 @@
 
 </div>
 
+## Segunda criação: ShineGreymon Burst Mode
+
+[![ShineGreymon Burst Mode v6: 16 poses aprovadas](references/shinegreymon-bm/previa.png)](references/shinegreymon-bm/ShineGreymonBM.png)
+
+A [v6 aprovada](references/shinegreymon-bm.md) preserva a v4 e substitui somente
+a cauda por placas prateadas, friso vermelho e chama na ponta. Postura, pernas,
+pés e tempos continuam aprovados. O [exemplo reproduzível](examples/shinegreymon-bm/README.md)
+inclui fontes, base de comparação e hashes de 49 arquivos gerados. A escala dos
+dois repousos segue exatamente as caixas escolhidas do Imperialdramon FM.
+
+Com os requisitos já instalados, execute na raiz:
+
+```powershell
+python scripts/verificar-exemplo-bm.py
+node scripts/testar-escopo.cjs
+python scripts/testar-gif.py
+```
+
+Os testes conferem reconstrução, caixas, alterações por camada e cada duração
+GIF, incluindo exercícios que devem rejeitar mudanças fora do escopo. O estudo
+continua separado do jogo; aprovação visual não é prova de integração.
+[GIF de revisão](references/shinegreymon-bm/burst.gif) ·
+[Tira de repouso](references/shinegreymon-bm/repouso.png) ·
+[Guia técnico](docs/guia.md) · [Direitos e limites](examples/shinegreymon-bm/README.md#autoria-e-direitos)
+
 ## Examon em movimento
 
 <p align="center">

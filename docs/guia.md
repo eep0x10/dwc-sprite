@@ -49,6 +49,35 @@ python scripts/validar.py revisao --base estudo --apenas-cor
 
 O [validador](../scripts/validar.py) verifica transparência binária, contorno conectado em oito direções, margem nas laterais e no topo, apoio inferior, furos isolados, recortes e ampliações. Uma silhueta repetida gera um aviso para revisão. Quadros idênticos geram erro. Efeitos separados do corpo devem ser tratados em outra folha.
 
+## Revisar uma peça sem alterar o restante
+
+Leia [o caso ShineGreymon Burst Mode v6](../references/shinegreymon-bm.md) e
+[o exemplo reproduzível](../examples/shinegreymon-bm/README.md). Use a versão
+aprovada como base e declare as camadas permitidas antes de editar.
+
+```powershell
+node scripts/comparar-camadas.cjs base/design.cjs nova/design.cjs tail
+python scripts/comparar-gif.py base/burst.gif nova/burst.gif
+node scripts/testar-escopo.cjs
+python scripts/testar-gif.py
+python scripts/verificar-exemplo-bm.py
+```
+
+`comparar-camadas.cjs` executa o contrato nativo de desenho, incluindo `P`, `L`,
+`at`, visibilidade e contorno. Exige lado, paleta e IDs/ordem das poses iguais.
+Compara índice de cor e proprietário final, rejeitando qualquer pixel cujo
+proprietário antigo ou novo esteja fora das peças autorizadas. Isso cobre
+oclusões, limpeza de furos e mudanças de camada com cor idêntica. Não inspeciona
+pixels ocultos ou nomes de camadas falsificados; revise a fonte e a prévia.
+Não substitui `validar.py`, que verifica os PNGs exportados e o atlas.
+
+`comparar-gif.py` compara cada duração, quantidade de quadros, dimensões e loop.
+Não prova ordem semântica nem igualdade da arte, que deve mudar numa revisão.
+No exemplo aprovado, hashes e a sequência explícita completam essa prova.
+Os testes negativos demonstram que pés/limpeza/sobreposições fora de escopo e
+troca de pausas com o mesmo total são rejeitados. Ambos os scripts são locais e
+não acessam serviços externos. Pillow é o mesmo requisito do validador existente.
+
 ## Privacidade e contribuição
 
 Os scripts incluídos operam em arquivos locais. O arquivo de desenho é código executável. Revise módulos de terceiros antes de rodá-los. Ao usar um assistente, compartilhe somente referências que possa enviar ao serviço.

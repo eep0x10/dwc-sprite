@@ -7,6 +7,43 @@ description: Crie, refine e valide sprites e spritesheets nativos de Digimon no 
 
 Use as referências do usuário para a anatomia e sprites do mesmo estágio para tamanho e linguagem visual. Separe estudo, revisão e integração conforme o pedido. Para recriar o processo do Examon ou revisar artefatos, leia [o roteiro visual](references/revisao.md).
 
+Para a segunda criação, consulte [ShineGreymon Burst Mode v6](references/shinegreymon-bm.md)
+e o [exemplo reproduzível aprovado](examples/shinegreymon-bm/README.md). O Examon
+orienta a linguagem visual; não deve impor rosto, corpo, asas ou proporções a
+outra espécie. Use a forma base local para postura e as referências do usuário
+para chifre frontal, focinho, olho, elmo e armadura. Escolha explicitamente o
+sprite de escala; neste estudo foi Imperialdramon FM, com duas caixas de repouso
+exatas, não apenas altura aproximada.
+
+## Revisões com escopo fechado
+
+- Antes de editar, registre versão aprovada, peça autorizada e o que fica
+  congelado: postura, pernas, pés, escala, paleta, ordem de poses e tempos. Na
+  v6, a única mudança autorizada foi a cauda: placas prateadas com friso vermelho
+  e chama apenas na ponta. A v5 alterou indevidamente pés e animação; retome a
+  v4 aprovada em vez de construir sobre uma revisão rejeitada.
+- Nomeie camadas com `part()` e teste pixels finais e seus proprietários nos
+  dois lados da comparação. Uma cauda nova não pode cobrir pixels aprovados
+  de corpo, pés ou equipamento. Preservar apenas máscara ou caixa não prova
+  preservação da anatomia. Use `node scripts/comparar-camadas.cjs base/design.cjs
+  nova/design.cjs tail` e exija saída sem alterações fora do escopo. O teste
+  executa JavaScript local: revise fontes recebidas antes de usar.
+- Confira também o resultado após limpeza de componentes e fechamento de furos.
+  Um ensaio deste estudo alterou nove pixels fora da cauda nessa etapa; o teste
+  deve falhar mesmo que o reparo pareça pequeno. Corrija na fonte sem redesenhar
+  partes aprovadas e sem relaxar o limite para fazer a revisão passar.
+- Compare todos os tempos GIF com `python scripts/comparar-gif.py base/burst.gif
+  nova/burst.gif`. O teste confere cada duração, quantidade, tamanho e loop.
+  Não prova por si a ordem semântica das poses; confira a sequência da fonte e
+  reproduza os hashes aprovados quando disponíveis. Regere folha, atlas e GIF
+  juntos, preservando os tempos aprovados.
+- Execute [os exercícios negativos e a reconstrução](examples/shinegreymon-bm/README.md).
+  Inspecione rosto, corpo, asas, tamanho, pernas e pés em 1× e ampliação inteira.
+  Informe separadamente aprovação do usuário, prova automatizada e teste no
+  jogo. Só declare integração validada após observar a versão e o fluxo reais.
+
+## Criação e entrega
+
 1. Registre direção, proporções, cores, marcas e lados anatômicos. Escolha o modelo de escala. Meça as caixas pela opacidade de cada quadro local, excluindo espaço transparente. Confira o estilo em tamanho real. Prefira uma silhueta legível a uma miniatura de uma ilustração grande.
    Para calibrar um personagem detalhado, consulte o [Examon v4.4 atual](references/revisao.md#examon-v44). Compare primeiro a [folha](references/examon/previa.png) e depois o [ciclo animado](references/examon/examon.gif). Use a legibilidade como referência. Escolha proporções, paleta e gestos próprios para cada espécie. Ao entregar uma animação, confira o retorno ao repouso, o apoio e os recortes durante o movimento.
 
