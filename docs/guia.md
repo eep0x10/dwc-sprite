@@ -1,5 +1,7 @@
 # Guia técnico
 
+Consulte [Animações reutilizáveis](animacoes.md) para exportar GIFs a partir de qualquer atlas compatível.
+
 [Voltar ao projeto](../README.md) · [Exemplo completo](../examples/examon.cjs)
 
 ## Desenho e exportação

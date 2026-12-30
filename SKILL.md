@@ -1,9 +1,20 @@
 ---
-name: dwc-sprite
+name: dwcsprite-skill
 description: Crie, refine e valide sprites e spritesheets nativos de Digimon no estilo de Digimon World Championship para o idigipet, inclusive poses, escala, sobreposições de pixel art e revisão de atlas.
 ---
 
-# Pixel art de World Championship
+# DWCsprite-skill
+
+## Animações reutilizáveis
+
+Depois de validar a folha, use `python scripts/exportar-gif.py PASTA animations/repouso.json --saida PASTA/gifs`.
+Para caminhada, ataque, defesa e descanso, use `animations/acoes.json`. Leia o
+[guia de animações](docs/animacoes.md) para mapear IDs com `--aliases`, definir
+novas sequências ou reproduzir os tempos aprovados. Trabalhe em uma pasta
+separada das referências. Não sobrescreva uma aprovação. Confira a sequência,
+a duração de cada quadro e o retorno ao início em reprodução.
+
+## Pixel art de World Championship
 
 Use as referências do usuário para a anatomia e sprites do mesmo estágio para tamanho e linguagem visual. Separe estudo, revisão e integração conforme o pedido. Para recriar o processo do Examon ou revisar artefatos, leia [o roteiro visual](references/revisao.md).
 

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "scale": 4,
+  "background": "101c37",
+  "loop": 0,
+  "animations": {
+    "repouso": [
+      ["idle", 270],
+      ["idle2", 270]
+    ]
+  }
+}

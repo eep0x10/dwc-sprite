@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "scale": 4,
+  "background": "101c37",
+  "loop": 0,
+  "animations": {
+    "caminhada": [
+      ["stepA", 180],
+      ["stepB", 180]
+    ],
+    "ataque": [
+      ["idle", 270],
+      ["roar", 220],
+      ["aim", 180],
+      ["thrust", 180],
+      ["idle2", 250]
+    ],
+    "defesa": [
+      ["idle", 270],
+      ["guard", 400],
+      ["hit", 150],
+      ["guard", 200],
+      ["idle2", 270]
+    ],
+    "descanso": [
+      ["idle", 270],
+      ["idle2", 270],
+      ["sleep", 650],
+      ["idle2", 270]
+    ]
+  }
+}

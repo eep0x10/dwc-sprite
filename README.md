@@ -1,5 +1,7 @@
 <div align="center">
 
+<h1>DWCsprite-skill</h1>
+
 <img src="docs/banner.png" width="100%" alt="DWC Sprite — Examon no alto de uma montanha ao pôr do sol, em pixel art">
 
 **Uma skill para o Codex criar e revisar sprites no estilo de Digimon World Championship.**
@@ -9,7 +11,7 @@
 <a href="scripts/validar.py"><img src="docs/python.png" height="22" alt="Python 3.10+"></a>
 <a href="requirements.txt"><img src="docs/pillow.png" height="22" alt="Pillow 9.1+"></a>
 
-[Instalar](#instalar)　·　[Usar no Codex](#usar-no-codex)　·　[Gerar o Examon](#gerar-o-examon)　·　[Validar](#validar)
+[Instalar](#instalar)　·　[Usar no Codex](#usar-no-codex)　·　[Gerar o Examon](#gerar-o-examon)　·　[Exportar GIFs](#exportar-gifs)　·　[Validar](#validar)
 
 </div>
 
@@ -29,6 +31,7 @@ Com os requisitos já instalados, execute na raiz:
 python scripts/verificar-exemplo-bm.py
 node scripts/testar-escopo.cjs
 python scripts/testar-gif.py
+python scripts/testar-exportador.py
 ```
 
 Os testes conferem reconstrução, caixas, alterações por camada e cada duração
@@ -82,14 +85,15 @@ As arenas mostram a escala e o contraste no simulador do iPhone 13 mini. A [beta
 Você precisa de **Git**, **Node.js 24** e **Python 3.10 ou superior**. No terminal, clone a skill e instale o Pillow em um ambiente local. Se você usa um `CODEX_HOME` personalizado, ajuste o destino para a pasta `skills` dele.
 
 ```sh
-git clone https://github.com/eep0x10/dwc-sprite.git "$HOME/.codex/skills/dwc-sprite"
-cd "$HOME/.codex/skills/dwc-sprite"
+git clone https://github.com/eep0x10/DWCsprite-skill.git "$HOME/.codex/skills/dwcsprite-skill"
+cd "$HOME/.codex/skills/dwcsprite-skill"
 ```
 
 **Windows · PowerShell**
 
 ```powershell
 python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ./.venv/Scripts/python.exe -m pip install -r requirements.txt
 ```
 
@@ -97,17 +101,18 @@ python -m venv .venv
 
 ```sh
 python3 -m venv .venv
+. .venv/bin/activate
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
 ## Usar no Codex
 
-Abra uma nova sessão, anexe uma imagem do personagem e escreva `$dwc-sprite`. Se quiser manter a escala de outro sprite, anexe também os dois quadros de repouso dele.
+Abra uma nova sessão, anexe uma imagem do personagem e escreva `$dwcsprite-skill`. Se quiser manter a escala de outro sprite, anexe também os dois quadros de repouso dele.
 
 **Criar um personagem**
 
 ```text
-Use $dwc-sprite com a imagem anexa. Faça primeiro as duas poses de repouso
+Use $dwcsprite-skill com a imagem anexa. Faça primeiro as duas poses de repouso
 e use o Examon v4.4 como referência de leitura e escala da fase. Preserve a silhueta do rosto
 e mantenha as asas atrás do peito. Gere 16 poses, os PNGs transparentes,
 o atlas JSON e uma prévia animada. Compare em 1× com sprites da mesma fase
@@ -120,7 +125,7 @@ Valide os arquivos antes de entregar.
 **Corrigir apenas algumas poses**
 
 ```text
-Use $dwc-sprite para revisar a defesa e o voo. Na defesa, a asa cobre
+Use $dwcsprite-skill para revisar a defesa e o voo. Na defesa, a asa cobre
 a garra. No voo, o ombro se solta do tronco. Salve uma nova versão,
 compare com a anterior e confirme que as outras 14 poses continuam iguais.
 ```
@@ -146,6 +151,21 @@ Abra `estudo/examon.png` para ver a arte na escala original ou `estudo/previa.pn
 | `repouso.png` e `dupla.png` | Comparar altura e contato dos pés com o chão |
 | `previa.png` e `destaques.png` | Inspecionar a folha inteira e três poses ampliadas |
 | `contraste.png` | Conferir o contorno em fundos claro e escuro |
+
+## Exportar GIFs
+
+Com a folha e o atlas de `estudo` prontos, use o Python do ambiente virtual.
+Os comandos abaixo criam cinco GIFs em `estudo/gifs` sem redesenhar as poses.
+
+```sh
+python scripts/exportar-gif.py estudo animations/repouso.json --saida estudo/gifs
+python scripts/exportar-gif.py estudo animations/acoes.json --saida estudo/gifs
+```
+
+O primeiro perfil alterna as duas poses de repouso. O segundo gera caminhada,
+ataque, defesa e descanso. São ciclos de prévia com fundo sólido. O GIF com
+cenário do Examon continua separado. Para trocar poses, tempos ou adaptar nomes
+de outro atlas, consulte o [guia de animações](docs/animacoes.md).
 
 ## Validar
 

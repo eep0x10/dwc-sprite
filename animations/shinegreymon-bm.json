@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "scale": 4,
+  "background": "101c37",
+  "loop": 0,
+  "animations": {
+    "burst": [
+      ["idle", 270],
+      ["idle2", 270],
+      ["idle", 270],
+      ["idle2", 270],
+      ["stepA", 270],
+      ["stepB", 270],
+      ["stepA", 270],
+      ["stepB", 270],
+      ["idle", 270],
+      ["roar", 270],
+      ["aim", 270],
+      ["thrust", 180],
+      ["guard", 270],
+      ["hit", 270],
+      ["idle", 270],
+      ["bite", 270],
+      ["play", 270],
+      ["happy", 270],
+      ["idle", 270],
+      ["sleep", 650],
+      ["idle2", 270],
+      ["jump", 270],
+      ["glide", 270],
+      ["aim", 270],
+      ["cast", 270],
+      ["idle2", 270],
+      ["idle", 270]
+    ],
+    "repouso": [
+      ["idle", 270],
+      ["idle2", 270]
+    ]
+  }
+}

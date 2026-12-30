@@ -1,4 +1,4 @@
 interface:
-  display_name: "Sprites · World Championship"
+  display_name: "DWCsprite-skill"
   short_description: "Crie e revise pixel art nativa para o idigipet"
-  default_prompt: "Use $dwc-sprite para criar e validar uma folha de sprites do meu Digimon com as referências anexas."
+  default_prompt: "Use $dwcsprite-skill para criar e validar uma folha de sprites do meu Digimon com as referências anexas."
